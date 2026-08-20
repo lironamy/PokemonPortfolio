@@ -16,9 +16,10 @@ const App = () => {
   const loadData = () => {
     return new Promise(resolve => {
       const img = new Image();
+      img.onload = resolve;
+      img.onerror = resolve;
       img.src = Rayquaza;
-      img.decode?.(); 
-      img.onload = resolve; 
+      if (img.complete) resolve();
     })
   }
 
